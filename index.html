@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+  <meta
+    name="description"
+    content="Perspective Conflict Lab — an interactive conflict-resolution learning game."
+  >
+  <title>Perspective | Conflict Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <!-- NAVIGATION -->
+    <header class="top-nav">
+      <div class="brand">
+        <div class="brand-logo">P</div>
+        <div>
+          <h1>Perspective</h1>
+          <p>Conflict Lab</p>
+        </div>
+      </div>
+
+      <div class="nav-right">
+        <div class="level-pill">Level 1</div>
+        <div class="student-avatar">🧑🏽‍💻</div>
+      </div>
+    </header>
+
+    <!-- PROGRESS -->
+    <section
+      class="progress-section"
+      aria-label="Conflict journey progress"
+    >
+      <div class="progress-header">
+        <span>Conflict Journey</span>
+        <span id="progressLabel">0 of 9 types practiced</span>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-layout">
+
+      <!-- LEFT SIDEBAR -->
+      <aside class="sidebar">
+
+        <!-- PROFILE -->
+        <div class="sidebar-card">
+          <span class="eyebrow">YOUR PROFILE</span>
+
+          <div class="profile-avatar">🧑🏽</div>
+
+          <h2>You</h2>
+          <div class="enneagram-badge">Type 8</div>
+          <h3>The Challenger</h3>
+
+          <p class="profile-description">
+            You value honesty, strength, independence,
+            and direct communication.
+          </p>
+        </div>
+
+        <!-- TODAY'S SKILL -->
+        <div class="skill-card">
+          <span class="eyebrow">TODAY'S SKILL</span>
+          <div class="skill-icon">👀</div>
+          <h3>Seek to Understand</h3>
+
+          <p>
+            Before defending your perspective,
+            discover what the other person
+            might be experiencing.
+          </p>
+        </div>
+      </aside>
+
+      <!-- MAIN GAME -->
+      <section
+        class="game-area"
+        aria-live="polite"
+      >
+
+        <!-- SCENARIO LABEL -->
+        <div class="scenario-label">
+          <span id="scenarioNumber">SCENARIO 01</span>
+          <span aria-hidden="true">·</span>
+          <span id="scenarioCategory">GROUP PROJECT</span>
+        </div>
+
+        <!-- SCENE CARD -->
+        <div class="scene-card">
+
+          <!-- CHARACTERS -->
+          <div class="scene-characters">
+
+            <!-- STUDENT -->
+            <div class="character">
+              <div class="character-avatar you-avatar">🧑🏽</div>
+              <span>You</span>
+              <small>Type 8</small>
+            </div>
+
+            <!-- CONVERSATION -->
+            <div
+              class="conversation-symbol"
+              aria-hidden="true"
+            >
+              💬
+            </div>
+
+            <!-- OTHER CHARACTER -->
+            <div class="character">
+              <div
+                class="character-avatar jordan-avatar"
+                id="characterAvatar"
+                role="img"
+                aria-label="Jordan, Enneagram Type 9"
+              >🧑🏽‍💻</div>
+              <span id="characterName">Jordan</span>
+              <small id="characterType">Type 9</small>
+            </div>
+          </div>
+
+          <!-- SCENARIO COPY -->
+          <div class="scene-copy">
+            <span class="scene-tag">THE SITUATION</span>
+
+            <h2 id="scenarioTitle">
+              Loading your next conflict...
+            </h2>
+
+            <p id="scenarioDescription">
+              Your next scenario is being selected.
+            </p>
+          </div>
+        </div>
+
+        <!-- PERSPECTIVE PANEL -->
+        <div class="perspective-card">
+          <div
+            class="perspective-icon"
+            id="perspectiveIcon"
+            aria-hidden="true"
+          >
+            🧠
+          </div>
+
+          <div>
+            <span class="eyebrow">PERSPECTIVE LENS</span>
+            <h3 id="perspectiveTitle">Consider another perspective</h3>
+
+            <p id="perspectiveDescription">
+              Before responding, consider what
+              this person might be experiencing.
+            </p>
+          </div>
+        </div>
+
+        <!-- DECISION SECTION -->
+        <div class="decision-section">
+          <div class="decision-header">
+            <div>
+              <span class="eyebrow">YOUR MOVE</span>
+              <h2 id="questionText">What do you do?</h2>
+            </div>
+
+            <!-- CONFLICT METER -->
+            <div class="conflict-meter">
+              <span>Conflict</span>
+
+              <div
+                class="meter-dots"
+                aria-label="Conflict level"
+              >
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ANSWERS -->
+          <div class="answers" id="answersContainer">
+            <!-- JavaScript inserts answers here -->
+          </div>
+        </div>
+
+        <!-- FEEDBACK -->
+        <div
+          class="feedback-card hidden"
+          id="feedbackCard"
+          role="status"
+        >
+          <div
+            class="feedback-icon"
+            id="feedbackIcon"
+            aria-hidden="true"
+          >
+            ✓
+          </div>
+
+          <div class="feedback-content">
+            <span class="eyebrow" id="feedbackLabel">
+              PERSPECTIVE GAINED
+            </span>
+
+            <h2 id="feedbackTitle">Nice work.</h2>
+
+            <p id="feedbackText">
+              Your feedback will appear here.
+            </p>
+
+            <button
+              class="continue-button"
+              id="continueButton"
+              type="button"
+            >
+              Continue
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT PANEL -->
+      <aside class="right-panel">
+
+        <!-- SCORE -->
+        <div class="perspective-score-card">
+          <span class="eyebrow">PERSPECTIVE SCORE</span>
+
+          <div
+            class="score-circle"
+            aria-label="Perspective experience points"
+          >
+            <span id="scoreNumber">0</span>
+            <small>XP</small>
+          </div>
+
+          <p>Earn points by understanding before responding.</p>
+        </div>
+
+        <!-- JOURNEY -->
+        <div class="journey-card">
+          <span class="eyebrow">YOUR PROCESS</span>
+
+          <div class="journey-step active-step">
+            <span aria-hidden="true">👀</span>
+            <div>
+              <strong>See</strong>
+              <small>Notice what's happening</small>
+            </div>
+          </div>
+
+          <div class="journey-step">
+            <span aria-hidden="true">🧠</span>
+            <div>
+              <strong>Understand</strong>
+              <small>Consider their perspective</small>
+            </div>
+          </div>
+
+          <div class="journey-step">
+            <span aria-hidden="true">💬</span>
+            <div>
+              <strong>Respond</strong>
+              <small>Choose your words</small>
+            </div>
+          </div>
+
+          <div class="journey-step">
+            <span aria-hidden="true">🤝</span>
+            <div>
+              <strong>Resolve</strong>
+              <small>Move forward together</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- TYPE PROGRESS -->
+        <div class="journey-card">
+          <span class="eyebrow">PRACTICE A TYPE</span>
+
+          <div id="typeProgress" class="type-progress">
+            <!-- JavaScript inserts type indicators here -->
+          </div>
+
+          <p class="type-progress-help">
+            Choose any type to explore or replay its conflict scenario.
+          </p>
+        </div>
+      </aside>
+    </main>
+
+    <!-- RESET / UTILITY -->
+    <footer class="app-footer">
+      <button
+        id="resetProgressButton"
+        class="reset-button"
+        type="button"
+      >
+        Reset Practice Progress
+      </button>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
